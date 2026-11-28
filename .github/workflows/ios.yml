@@ -1,0 +1,97 @@
+name: iOS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Storyboards, build and tests (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Static storyboard validator and contrast check
+        run: |
+          python3 scripts/validate_storyboard.py
+          python3 scripts/contrast_check.py
+
+      - name: Storyboard compile check (ibtool)
+        run: |
+          status=0
+          for storyboard in App/Resources/Main.storyboard App/Resources/LaunchScreen.storyboard; do
+            echo "::group::ibtool $storyboard"
+            output=$(xcrun ibtool --errors --warnings --notices \
+              --output-format human-readable-text \
+              --minimum-deployment-target 15.0 --target-device iphone \
+              "$storyboard" 2>&1) || status=1
+            echo "$output"
+            echo "::endgroup::"
+            if echo "$output" | grep -E "error:|warning:"; then
+              echo "::error file=$storyboard::ibtool reported errors or warnings"
+              status=1
+            fi
+          done
+          exit $status
+
+      - name: Build app (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild -project GamifyLearn.xcodeproj -scheme GamifyLearn \
+            -destination 'generic/platform=iOS Simulator' \
+            build CODE_SIGNING_ALLOWED=NO | tee build.log
+          if grep -E "/App/(Sources|Resources|Tests)/.*(warning|error):" build.log; then
+            echo "::error::the app build produced warnings in project sources"
+            exit 1
+          fi
+
+      - name: Choose an available iPhone simulator
+        id: simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          data = json.load(sys.stdin)["devices"]
+          def version(runtime):
+              return [int(n) for n in re.findall(r"\d+", runtime.split("iOS")[-1])]
+          for runtime in sorted((r for r in data if "iOS" in r), key=version, reverse=True):
+              phones = [d for d in data[runtime] if d.get("isAvailable") and d["name"].startswith("iPhone")]
+              if phones:
+                  print(phones[0]["udid"])
+                  break
+          ')
+          if [ -z "$udid" ]; then
+            echo "::error::no available iPhone simulator"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "Using simulator $udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Test app (unit tests on the simulator)
+        run: |
+          set -o pipefail
+          xcodebuild -project GamifyLearn.xcodeproj -scheme GamifyLearn \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            test CODE_SIGNING_ALLOWED=NO | tee test.log
+
+      - name: Core package tests
+        working-directory: Core
+        run: swift test

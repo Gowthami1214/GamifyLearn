@@ -1,0 +1,75 @@
+name: GamifyLearn
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+
+packages:
+  GamifyLearnCore:
+    path: Core
+
+targets:
+  GamifyLearn:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: GamifyLearnCore
+    settings:
+      base:
+        PRODUCT_NAME: GamifyLearn
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.gamifylearn
+        INFOPLIST_FILE: App/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+
+  GamifyLearnTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: App/Tests
+    dependencies:
+      - target: GamifyLearn
+      # The host app already links Core; the test bundle only needs the module, not a second copy.
+      - package: GamifyLearnCore
+        link: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.gamifylearn.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  GamifyLearn:
+    shared: true
+    build:
+      targets:
+        GamifyLearn: all
+        GamifyLearnTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: GamifyLearnTests
+    archive:
+      config: Release
