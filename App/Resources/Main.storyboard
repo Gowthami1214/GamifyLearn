@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="NAV-vc-ctl">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="NAV-sc-001">
+            <objects>
+                <navigationController id="NAV-vc-ctl" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="NAV-br-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" name="AccentColor"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="DSB-vc-ctl" kind="relationship" relationship="rootViewController" id="NAV-rl-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NAV-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-860" y="0.0"/>
+        </scene>
+        <!--Dashboard-->
+        <scene sceneID="DSB-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="DashboardViewController" title="GamifyLearn" id="DSB-vc-ctl" userLabel="Dashboard" customClass="DashboardViewController" customModule="GamifyLearn" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="DSB-vw-rot">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-cd-prg" userLabel="Progress Card" customClass="CardView" customModule="GamifyLearn" customModuleProvider="target">
+                                <rect key="frame" x="24" y="119" width="345" height="136.33333333333334"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Points: 0   Streak: 0" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-lb-sts" userLabel="Stats Label">
+                                        <rect key="frame" x="20" y="20" width="305" height="20.333333333333332"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="dashboard.stats"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Level 1  |  0/100 XP" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-lb-lvl" userLabel="Level Label">
+                                        <rect key="frame" x="20" y="48.333333333333336" width="305" height="18"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="dashboard.level"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <progressView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-pv-xpb" userLabel="XP Progress View">
+                                        <rect key="frame" x="20" y="78.333333333333329" width="305" height="8"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="dashboard.xpProgress"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="8" id="DSc-xp-hgt"/>
+                                        </constraints>
+                                        <color key="progressTintColor" name="AccentColor"/>
+                                        <color key="trackTintColor" systemColor="tertiarySystemFillColor"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value" value="4"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </progressView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Badges: 0/5" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-lb-bdg" userLabel="Badges Label">
+                                        <rect key="frame" x="20" y="98.333333333333329" width="305" height="18"/>
+                                        <accessibility key="accessibilityConfiguration" identifier="dashboard.badges"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" name="SurfaceCard"/>
+                                <constraints>
+                                    <constraint firstItem="DSB-lb-sts" firstAttribute="top" secondItem="DSB-cd-prg" secondAttribute="top" constant="20" id="DSc-st-top"/>
+                                    <constraint firstItem="DSB-lb-sts" firstAttribute="leading" secondItem="DSB-cd-prg" secondAttribute="leading" constant="20" id="DSc-st-led"/>
+                                    <constraint firstItem="DSB-cd-prg" firstAttribute="trailing" secondItem="DSB-lb-sts" secondAttribute="trailing" constant="20" id="DSc-st-trl"/>
+                                    <constraint firstItem="DSB-lb-lvl" firstAttribute="top" secondItem="DSB-lb-sts" secondAttribute="bottom" constant="8" id="DSc-lv-top"/>
+                                    <constraint firstItem="DSB-lb-lvl" firstAttribute="leading" secondItem="DSB-cd-prg" secondAttribute="leading" constant="20" id="DSc-lv-led"/>
+                                    <constraint firstItem="DSB-cd-prg" firstAttribute="trailing" secondItem="DSB-lb-lvl" secondAttribute="trailing" constant="20" id="DSc-lv-trl"/>
+                                    <constraint firstItem="DSB-pv-xpb" firstAttribute="top" secondItem="DSB-lb-lvl" secondAttribute="bottom" constant="12" id="DSc-xp-top"/>
+                                    <constraint firstItem="DSB-pv-xpb" firstAttribute="leading" secondItem="DSB-cd-prg" secondAttribute="leading" constant="20" id="DSc-xp-led"/>
+                                    <constraint firstItem="DSB-cd-prg" firstAttribute="trailing" secondItem="DSB-pv-xpb" secondAttribute="trailing" constant="20" id="DSc-xp-trl"/>
+                                    <constraint firstItem="DSB-lb-bdg" firstAttribute="top" secondItem="DSB-pv-xpb" secondAttribute="bottom" constant="12" id="DSc-bd-top"/>
+                                    <constraint firstItem="DSB-lb-bdg" firstAttribute="leading" secondItem="DSB-cd-prg" secondAttribute="leading" constant="20" id="DSc-bd-led"/>
+                                    <constraint firstItem="DSB-cd-prg" firstAttribute="trailing" secondItem="DSB-lb-bdg" secondAttribute="trailing" constant="20" id="DSc-bd-trl"/>
+                                    <constraint firstItem="DSB-cd-prg" firstAttribute="bottom" secondItem="DSB-lb-bdg" secondAttribute="bottom" constant="20" id="DSc-cd-btm"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="shadowOpacity">
+                                        <real key="value" value="0.080000000000000002"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="shadowRadius">
+                                        <real key="value" value="12"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="shadowOffsetY">
+                                        <real key="value" value="4"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Choose a topic" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-lb-hdg" userLabel="Heading Label">
+                                <rect key="frame" x="24" y="279.33333333333331" width="345" height="24"/>
+                                <accessibility key="accessibilityConfiguration" identifier="dashboard.heading">
+                                    <accessibilityTraits key="traits" staticText="YES" header="YES"/>
+                                </accessibility>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="88" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="DSB-tv-tpc" userLabel="Topics Table View">
+                                <rect key="frame" x="0.0" y="311.33333333333331" width="393" height="506.66666666666669"/>
+                                <accessibility key="accessibilityConfiguration" identifier="dashboard.topicsTable" label="Topics"/>
+                                <color key="backgroundColor" name="ScreenBackground"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="TopicCell" id="TPC-cl-cel" userLabel="Topic Cell" customClass="TopicCell" customModule="GamifyLearn" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="88"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="TPC-cl-cel" id="TPC-cv-cnt">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="88"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-cd-row" userLabel="Row Card" customClass="CardView" customModule="GamifyLearn" customModuleProvider="target">
+                                                    <rect key="frame" x="24" y="6" width="345" height="76"/>
+                                                    <subviews>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-cd-tle" userLabel="Icon Tile" customClass="CardView" customModule="GamifyLearn" customModuleProvider="target">
+                                                            <rect key="frame" x="16" y="16" width="44" height="44"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="globe" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-iv-icn" userLabel="Icon View">
+                                                                    <rect key="frame" x="10" y="10" width="24" height="24"/>
+                                                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="24" id="TPc-ic-wid"/>
+                                                                        <constraint firstAttribute="height" constant="24" id="TPc-ic-hgt"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <color key="backgroundColor" name="TopicBlue"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="44" id="TPc-tl-wid"/>
+                                                                <constraint firstAttribute="height" constant="44" id="TPc-tl-hgt"/>
+                                                                <constraint firstItem="TPC-iv-icn" firstAttribute="centerX" secondItem="TPC-cd-tle" secondAttribute="centerX" id="TPc-ic-cnx"/>
+                                                                <constraint firstItem="TPC-iv-icn" firstAttribute="centerY" secondItem="TPC-cd-tle" secondAttribute="centerY" id="TPc-ic-cny"/>
+                                                            </constraints>
+                                                            <userDefinedRuntimeAttributes>
+                                                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                    <real key="value" value="12"/>
+                                                                </userDefinedRuntimeAttribute>
+                                                            </userDefinedRuntimeAttributes>
+                                                        </view>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-sv-lbl" userLabel="Labels Stack View">
+                                                            <rect key="frame" x="76" y="17.833333333333332" width="229" height="40.333333333333336"/>
+                                                            <subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="General Knowledge" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-lb-ttl" userLabel="Title Label">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="229" height="20.333333333333332"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                    <color key="textColor" systemColor="labelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Not attempted yet" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-lb-dtl" userLabel="Detail Label">
+                                                                    <rect key="frame" x="0.0" y="22.333333333333332" width="229" height="18"/>
+                                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="TPC-iv-chv" userLabel="Chevron Image View">
+                                                            <rect key="frame" x="317" y="28" width="12" height="20"/>
+                                                            <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="12" id="TPc-cv-wid"/>
+                                                                <constraint firstAttribute="height" constant="20" id="TPc-cv-hgt"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" name="SurfaceCard"/>
+                                                    <constraints>
+                                                        <constraint firstItem="TPC-cd-tle" firstAttribute="leading" secondItem="TPC-cd-row" secondAttribute="leading" constant="16" id="TPc-tl-led"/>
+                                                        <constraint firstItem="TPC-cd-tle" firstAttribute="centerY" secondItem="TPC-cd-row" secondAttribute="centerY" id="TPc-tl-cny"/>
+                                                        <constraint firstItem="TPC-cd-tle" firstAttribute="top" relation="greaterThanOrEqual" secondItem="TPC-cd-row" secondAttribute="top" constant="16" id="TPc-tl-top"/>
+                                                        <constraint firstItem="TPC-sv-lbl" firstAttribute="leading" secondItem="TPC-cd-tle" secondAttribute="trailing" constant="16" id="TPc-sv-led"/>
+                                                        <constraint firstItem="TPC-sv-lbl" firstAttribute="centerY" secondItem="TPC-cd-row" secondAttribute="centerY" id="TPc-sv-cny"/>
+                                                        <constraint firstItem="TPC-sv-lbl" firstAttribute="top" relation="greaterThanOrEqual" secondItem="TPC-cd-row" secondAttribute="top" constant="16" id="TPc-sv-tmn"/>
+                                                        <constraint firstItem="TPC-sv-lbl" firstAttribute="top" secondItem="TPC-cd-row" secondAttribute="top" priority="750" constant="16" id="TPc-sv-top"/>
+                                                        <constraint firstItem="TPC-iv-chv" firstAttribute="leading" secondItem="TPC-sv-lbl" secondAttribute="trailing" constant="12" id="TPc-cv-led"/>
+                                                        <constraint firstItem="TPC-cd-row" firstAttribute="trailing" secondItem="TPC-iv-chv" secondAttribute="trailing" constant="16" id="TPc-cv-trl"/>
+                                                        <constraint firstItem="TPC-iv-chv" firstAttribute="centerY" secondItem="TPC-cd-row" secondAttribute="centerY" id="TPc-cv-cny"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                            <real key="value" value="16"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="shadowOpacity">
+                                                            <real key="value" value="0.059999999999999998"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="shadowRadius">
+                                                            <real key="value" value="8"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="shadowOffsetY">
+                                                            <real key="value" value="2"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="TPC-cd-row" firstAttribute="top" secondItem="TPC-cv-cnt" secondAttribute="top" constant="6" id="TPc-rw-top"/>
+                                                <constraint firstItem="TPC-cv-cnt" firstAttribute="bottom" secondItem="TPC-cd-row" secondAttribute="bottom" constant="6" id="TPc-rw-btm"/>
+                                                <constraint firstItem="TPC-cd-row" firstAttribute="leading" secondItem="TPC-cv-cnt" secondAttribute="leading" constant="24" id="TPc-rw-led"/>
+                                                <constraint firstItem="TPC-cv-cnt" firstAttribute="trailing" secondItem="TPC-cd-row" secondAttribute="trailing" constant="24" id="TPc-rw-trl"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="detailLabel" destination="TPC-lb-dtl" id="TPo-dt-lbl"/>
+                                            <outlet property="iconTile" destination="TPC-cd-tle" id="TPo-ic-tle"/>
+                                            <outlet property="iconView" destination="TPC-iv-icn" id="TPo-ic-viw"/>
+                                            <outlet property="titleLabel" destination="TPC-lb-ttl" id="TPo-tt-lbl"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="DSB-vc-ctl" id="DSo-tv-dsr"/>
+                                    <outlet property="delegate" destination="DSB-vc-ctl" id="DSo-tv-dlg"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DSB-sa-gde"/>
+                        <color key="backgroundColor" name="ScreenBackground"/>
+                        <constraints>
+                            <constraint firstItem="DSB-cd-prg" firstAttribute="top" secondItem="DSB-sa-gde" secondAttribute="top" constant="16" id="DSc-cd-top"/>
+                            <constraint firstItem="DSB-cd-prg" firstAttribute="leading" secondItem="DSB-sa-gde" secondAttribute="leading" constant="24" id="DSc-cd-led"/>
+                            <constraint firstItem="DSB-sa-gde" firstAttribute="trailing" secondItem="DSB-cd-prg" secondAttribute="trailing" constant="24" id="DSc-cd-trl"/>
+                            <constraint firstItem="DSB-lb-hdg" firstAttribute="top" secondItem="DSB-cd-prg" secondAttribute="bottom" constant="24" id="DSc-hd-top"/>
+                            <constraint firstItem="DSB-lb-hdg" firstAttribute="leading" secondItem="DSB-sa-gde" secondAttribute="leading" constant="24" id="DSc-hd-led"/>
+                            <constraint firstItem="DSB-sa-gde" firstAttribute="trailing" secondItem="DSB-lb-hdg" secondAttribute="trailing" constant="24" id="DSc-hd-trl"/>
+                            <constraint firstItem="DSB-tv-tpc" firstAttribute="top" secondItem="DSB-lb-hdg" secondAttribute="bottom" constant="8" id="DSc-tv-top"/>
+                            <constraint firstItem="DSB-tv-tpc" firstAttribute="leading" secondItem="DSB-sa-gde" secondAttribute="leading" id="DSc-tv-led"/>
+                            <constraint firstItem="DSB-sa-gde" firstAttribute="trailing" secondItem="DSB-tv-tpc" secondAttribute="trailing" id="DSc-tv-trl"/>
+                            <constraint firstItem="DSB-sa-gde" firstAttribute="bottom" secondItem="DSB-tv-tpc" secondAttribute="bottom" id="DSc-tv-btm"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="GamifyLearn" id="DSB-ni-itm"/>
+                    <connections>
+                        <outlet property="badgesLabel" destination="DSB-lb-bdg" id="DSo-bd-lbl"/>
+                        <outlet property="levelLabel" destination="DSB-lb-lvl" id="DSo-lv-lbl"/>
+                        <outlet property="statsLabel" destination="DSB-lb-sts" id="DSo-st-lbl"/>
+                        <outlet property="topicsTableView" destination="DSB-tv-tpc" id="DSo-tv-tpc"/>
+                        <outlet property="xpProgressView" destination="DSB-pv-xpb" id="DSo-xp-prg"/>
+                        <segue destination="QIZ-vc-ctl" kind="show" identifier="ShowQuizSegue" id="DSB-sg-qiz"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DSB-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+        <!--Quiz-->
+        <scene sceneID="QIZ-sc-001">
+            <objects>
+                <viewController storyboardIdentifier="QuizViewController" title="Quiz" id="QIZ-vc-ctl" userLabel="Quiz" customClass="QuizViewController" customModule="GamifyLearn" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="QIZ-vw-rot">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-sv-scr" userLabel="Scroll View">
+                                <rect key="frame" x="0.0" y="103" width="393" height="715"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-vw-cnt" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="715"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question 1 of 5" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-lb-num" userLabel="Question Number Label">
+                                                <rect key="frame" x="24" y="20" width="345" height="18"/>
+                                                <accessibility key="accessibilityConfiguration" identifier="quiz.counter"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <progressView opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-pv-prg" userLabel="Question Progress View">
+                                                <rect key="frame" x="24" y="48" width="345" height="4"/>
+                                                <accessibility key="accessibilityConfiguration" identifier="quiz.progress"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="4" id="QIc-pv-hgt"/>
+                                                </constraints>
+                                                <color key="progressTintColor" name="AccentColor"/>
+                                                <color key="trackTintColor" systemColor="tertiarySystemFillColor"/>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="2"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </progressView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Question text" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-lb-qst" userLabel="Question Label">
+                                                <rect key="frame" x="24" y="80" width="345" height="24"/>
+                                                <accessibility key="accessibilityConfiguration" identifier="quiz.question">
+                                                    <accessibilityTraits key="traits" staticText="YES" header="YES"/>
+                                                </accessibility>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-st-ans" userLabel="Answers Stack View">
+                                                <rect key="frame" x="24" y="128" width="345" height="252"/>
+                                                <subviews>
+                                                    <button opaque="NO" tag="0" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-bt-an0" userLabel="Answer Button 0">
+                                                        <rect key="frame" x="0.0" y="0.0" width="345" height="54"/>
+                                                        <accessibility key="accessibilityConfiguration" identifier="quiz.answer0" label="Answer 1 of 4"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="54" id="QIc-b0-hgt"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Answer A"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Answer A">
+                                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                                <color key="backgroundColor" name="SurfaceCard"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" style="UICTFontTextStyleBody"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="14" leading="16" bottom="14" trailing="16"/>
+                                                            <color key="baseForegroundColor" systemColor="labelColor"/>
+                                                        </buttonConfiguration>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="titleLabel.adjustsFontForContentSizeCategory" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="answerTapped:" destination="QIZ-vc-ctl" eventType="touchUpInside" id="QIa-b0-tap"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-bt-an1" userLabel="Answer Button 1">
+                                                        <rect key="frame" x="0.0" y="66" width="345" height="54"/>
+                                                        <accessibility key="accessibilityConfiguration" identifier="quiz.answer1" label="Answer 2 of 4"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="54" id="QIc-b1-hgt"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Answer B"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Answer B">
+                                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                                <color key="backgroundColor" name="SurfaceCard"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" style="UICTFontTextStyleBody"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="14" leading="16" bottom="14" trailing="16"/>
+                                                            <color key="baseForegroundColor" systemColor="labelColor"/>
+                                                        </buttonConfiguration>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="titleLabel.adjustsFontForContentSizeCategory" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="answerTapped:" destination="QIZ-vc-ctl" eventType="touchUpInside" id="QIa-b1-tap"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-bt-an2" userLabel="Answer Button 2">
+                                                        <rect key="frame" x="0.0" y="132" width="345" height="54"/>
+                                                        <accessibility key="accessibilityConfiguration" identifier="quiz.answer2" label="Answer 3 of 4"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="54" id="QIc-b2-hgt"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Answer C"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Answer C">
+                                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                                <color key="backgroundColor" name="SurfaceCard"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" style="UICTFontTextStyleBody"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="14" leading="16" bottom="14" trailing="16"/>
+                                                            <color key="baseForegroundColor" systemColor="labelColor"/>
+                                                        </buttonConfiguration>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="titleLabel.adjustsFontForContentSizeCategory" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="answerTapped:" destination="QIZ-vc-ctl" eventType="touchUpInside" id="QIa-b2-tap"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-bt-an3" userLabel="Answer Button 3">
+                                                        <rect key="frame" x="0.0" y="198" width="345" height="54"/>
+                                                        <accessibility key="accessibilityConfiguration" identifier="quiz.answer3" label="Answer 4 of 4"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="54" id="QIc-b3-hgt"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Answer D"/>
+                                                        <buttonConfiguration key="configuration" style="plain" title="Answer D">
+                                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                                <color key="backgroundColor" name="SurfaceCard"/>
+                                                            </backgroundConfiguration>
+                                                            <fontDescription key="titleFontDescription" style="UICTFontTextStyleBody"/>
+                                                            <directionalEdgeInsets key="contentInsets" top="14" leading="16" bottom="14" trailing="16"/>
+                                                            <color key="baseForegroundColor" systemColor="labelColor"/>
+                                                        </buttonConfiguration>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="titleLabel.adjustsFontForContentSizeCategory" value="YES"/>
+                                                        </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="answerTapped:" destination="QIZ-vc-ctl" eventType="touchUpInside" id="QIa-b3-tap"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" name="ScreenBackground"/>
+                                        <constraints>
+                                            <constraint firstItem="QIZ-lb-num" firstAttribute="top" secondItem="QIZ-vw-cnt" secondAttribute="top" constant="20" id="QIc-nm-top"/>
+                                            <constraint firstItem="QIZ-lb-num" firstAttribute="leading" secondItem="QIZ-vw-cnt" secondAttribute="leading" constant="24" id="QIc-nm-led"/>
+                                            <constraint firstItem="QIZ-vw-cnt" firstAttribute="trailing" secondItem="QIZ-lb-num" secondAttribute="trailing" constant="24" id="QIc-nm-trl"/>
+                                            <constraint firstItem="QIZ-pv-prg" firstAttribute="top" secondItem="QIZ-lb-num" secondAttribute="bottom" constant="10" id="QIc-pv-top"/>
+                                            <constraint firstItem="QIZ-pv-prg" firstAttribute="leading" secondItem="QIZ-vw-cnt" secondAttribute="leading" constant="24" id="QIc-pv-led"/>
+                                            <constraint firstItem="QIZ-vw-cnt" firstAttribute="trailing" secondItem="QIZ-pv-prg" secondAttribute="trailing" constant="24" id="QIc-pv-trl"/>
+                                            <constraint firstItem="QIZ-lb-qst" firstAttribute="top" secondItem="QIZ-pv-prg" secondAttribute="bottom" constant="28" id="QIc-qs-top"/>
+                                            <constraint firstItem="QIZ-lb-qst" firstAttribute="leading" secondItem="QIZ-vw-cnt" secondAttribute="leading" constant="24" id="QIc-qs-led"/>
+                                            <constraint firstItem="QIZ-vw-cnt" firstAttribute="trailing" secondItem="QIZ-lb-qst" secondAttribute="trailing" constant="24" id="QIc-qs-trl"/>
+                                            <constraint firstItem="QIZ-st-ans" firstAttribute="top" secondItem="QIZ-lb-qst" secondAttribute="bottom" constant="24" id="QIc-st-top"/>
+                                            <constraint firstItem="QIZ-st-ans" firstAttribute="leading" secondItem="QIZ-vw-cnt" secondAttribute="leading" constant="24" id="QIc-st-led"/>
+                                            <constraint firstItem="QIZ-vw-cnt" firstAttribute="trailing" secondItem="QIZ-st-ans" secondAttribute="trailing" constant="24" id="QIc-st-trl"/>
+                                            <constraint firstItem="QIZ-vw-cnt" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="QIZ-st-ans" secondAttribute="bottom" constant="24" id="QIc-st-btm"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="QIZ-vw-cnt" firstAttribute="top" secondItem="QIZ-lg-cnt" secondAttribute="top" id="QIc-cn-top"/>
+                                    <constraint firstItem="QIZ-vw-cnt" firstAttribute="leading" secondItem="QIZ-lg-cnt" secondAttribute="leading" id="QIc-cn-led"/>
+                                    <constraint firstItem="QIZ-lg-cnt" firstAttribute="trailing" secondItem="QIZ-vw-cnt" secondAttribute="trailing" id="QIc-cn-trl"/>
+                                    <constraint firstItem="QIZ-lg-cnt" firstAttribute="bottom" secondItem="QIZ-vw-cnt" secondAttribute="bottom" id="QIc-cn-btm"/>
+                                    <constraint firstItem="QIZ-vw-cnt" firstAttribute="width" secondItem="QIZ-lg-frm" secondAttribute="width" id="QIc-cn-wid"/>
+                                    <constraint firstItem="QIZ-vw-cnt" firstAttribute="height" secondItem="QIZ-lg-frm" secondAttribute="height" priority="250" id="QIc-cn-hgt"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="QIZ-lg-cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="QIZ-lg-frm"/>
+                            </scrollView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="QIZ-ai-lod" userLabel="Loading Indicator">
+                                <rect key="frame" x="178" y="442" width="37" height="37"/>
+                                <accessibility key="accessibilityConfiguration" identifier="quiz.loading" label="Loading questions"/>
+                                <color key="color" systemColor="secondaryLabelColor"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="QIZ-sa-gde"/>
+                        <color key="backgroundColor" name="ScreenBackground"/>
+                        <constraints>
+                            <constraint firstItem="QIZ-sv-scr" firstAttribute="top" secondItem="QIZ-sa-gde" secondAttribute="top" id="QIc-sv-top"/>
+                            <constraint firstItem="QIZ-sv-scr" firstAttribute="leading" secondItem="QIZ-sa-gde" secondAttribute="leading" id="QIc-sv-led"/>
+                            <constraint firstItem="QIZ-sa-gde" firstAttribute="trailing" secondItem="QIZ-sv-scr" secondAttribute="trailing" id="QIc-sv-trl"/>
+                            <constraint firstItem="QIZ-sa-gde" firstAttribute="bottom" secondItem="QIZ-sv-scr" secondAttribute="bottom" id="QIc-sv-btm"/>
+                            <constraint firstItem="QIZ-ai-lod" firstAttribute="centerX" secondItem="QIZ-sa-gde" secondAttribute="centerX" id="QIc-ai-cnx"/>
+                            <constraint firstItem="QIZ-ai-lod" firstAttribute="centerY" secondItem="QIZ-sa-gde" secondAttribute="centerY" id="QIc-ai-cny"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Quiz" id="QIZ-ni-itm"/>
+                    <connections>
+                        <outlet property="answersStackView" destination="QIZ-st-ans" id="QIo-st-ans"/>
+                        <outlet property="loadingIndicator" destination="QIZ-ai-lod" id="QIo-ai-lod"/>
+                        <outlet property="questionLabel" destination="QIZ-lb-qst" id="QIo-lb-qst"/>
+                        <outlet property="questionNumberLabel" destination="QIZ-lb-num" id="QIo-lb-num"/>
+                        <outlet property="questionProgressView" destination="QIZ-pv-prg" id="QIo-pv-prg"/>
+                        <outletCollection property="answerButtons" destination="QIZ-bt-an0" collectionClass="NSMutableArray" id="QIo-bt-an0"/>
+                        <outletCollection property="answerButtons" destination="QIZ-bt-an1" collectionClass="NSMutableArray" id="QIo-bt-an1"/>
+                        <outletCollection property="answerButtons" destination="QIZ-bt-an2" collectionClass="NSMutableArray" id="QIo-bt-an2"/>
+                        <outletCollection property="answerButtons" destination="QIZ-bt-an3" collectionClass="NSMutableArray" id="QIo-bt-an3"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="QIZ-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="860" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="chevron.right" catalog="system" width="97" height="128"/>
+        <image name="globe" catalog="system" width="128" height="123"/>
+        <namedColor name="AccentColor">
+            <color red="0.30980392156862746" green="0.27450980392156865" blue="0.89803921568627454" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="ScreenBackground">
+            <color red="0.94901960784313721" green="0.95294117647058818" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="SurfaceCard">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="TopicBlue">
+            <color red="0.14509803921568629" green="0.38823529411764707" blue="0.92156862745098034" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiarySystemFillColor">
+            <color red="0.46274509803921571" green="0.46274509803921571" blue="0.50196078431372548" alpha="0.12" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
