@@ -5,6 +5,13 @@
 
 Every screen below is defined entirely in `Main.storyboard` (UIKit, Auto Layout). Swift only fills in text, colours and images of these existing views.
 
+## Overview
+
+![All screens on iPhone 15 Pro](ui/overview-iphone15pro.png)
+![All screens on iPhone SE (3rd gen)](ui/overview-iphonese.png)
+
+Open `docs/ui/index.html` in a browser for the full-size gallery.
+
 ## Devices
 
 | Device | Points | Status bar + nav bar | Bottom inset | Content width (24 pt margins) |
